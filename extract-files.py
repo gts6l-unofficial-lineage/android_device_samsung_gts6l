@@ -210,6 +210,17 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'(?m)^(\s*app_type) (69940|69941)$', r'\1 69942'),
     'vendor/etc/mixer_paths_tavil.xml': blob_fixup()
         .regex_replace(r'\s*</mixer>', mic_path_block.replace('\\', r'\\')),
+    # Samsung's composer picks the HDR calibrations by name; the stock file tags them like the
+    # plain Display P3 mode (dcip3, sdr, standard). The source-built composer goes by these tags
+    # and takes the last match, so Display P3 content got OEM_HDR_NETFLIX and HDR content had no
+    # mode of its own. Tag OEM_HDR as the HDR mode and move the variants for HDR10+, 1000 nit
+    # masters and single apps, which the composer cannot tell apart, out of the way.
+    'vendor/etc/qdcm_calib_data_ss_dsi_panel_ANA38401_AMSA05RB06_WQXGA.xml': blob_fixup()
+        .regex_replace(r'(<Mode [^>]*Name="OEM_HDR" [^>]*DynamicRange=")sdr"', r'\1hdr"')
+        .regex_replace(
+            r'(<Mode [^>]*Name="OEM_HDR(?:10P|_1000NIT|_AMAZON|_NETFLIX)" [^>]*PictureQuality=")standard"',
+            r'\1enhanced"',
+        ),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
