@@ -91,22 +91,40 @@
         <effect name="audiosphere" library="audiosphere" uuid="184e62ab-2d19-4364-9d1b-c0a40733866c"/>
         <effect name="shoebox" library="shoebox" uuid="1eab784c-1a36-4b2a-b7fc-e34c44cab89e"/>
         <effect name="speaker_eq" library="speaker_eq" uuid="e7e2d6be-dbab-4447-92a3-95fa3210435a"/>
+        <effect name="speaker_eq_volume" library="speaker_eq" uuid="4eeba8e6-b606-4bf4-87c6-c193705c0bbd"/>
     </effects>
+    <!-- speaker_eq_volume tells the speaker tuning how loud the streams play -->
     <postprocess>
         <stream type="music">
             <apply effect="music_helper"/>
+            <apply effect="speaker_eq_volume"/>
         </stream>
         <stream type="ring">
             <apply effect="ring_helper"/>
+            <apply effect="speaker_eq_volume"/>
         </stream>
         <stream type="alarm">
             <apply effect="alarm_helper"/>
+            <apply effect="speaker_eq_volume"/>
         </stream>
         <stream type="voice_call">
             <apply effect="voice_helper"/>
         </stream>
         <stream type="notification">
             <apply effect="notification_helper"/>
+            <apply effect="speaker_eq_volume"/>
+        </stream>
+        <stream type="system">
+            <apply effect="speaker_eq_volume"/>
+        </stream>
+        <stream type="enforced_audible">
+            <apply effect="speaker_eq_volume"/>
+        </stream>
+        <stream type="dtmf">
+            <apply effect="speaker_eq_volume"/>
+        </stream>
+        <stream type="tts">
+            <apply effect="speaker_eq_volume"/>
         </stream>
     </postprocess>
     <preprocess>

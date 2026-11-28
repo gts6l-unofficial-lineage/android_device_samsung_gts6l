@@ -28,8 +28,8 @@ their headers).
 Written for this port by lunar-seal, with the assistance of an AI model (see the
 commit trailers): audio/amplifier, audio/speakereq, the touchscreen input
 configuration, the thermal configuration and the SEPolicy. They are not the
-work of The LineageOS Project. The filter parameters of audio/speakereq are
-Samsung's, from the stock firmware.
+work of The LineageOS Project. The filter and compressor parameters of
+audio/speakereq are Samsung's, from the stock firmware.
 
 
 Other terms
