@@ -25,6 +25,9 @@ TARGET_SCREEN_DENSITY := 360
 
 # Kernel
 TARGET_KERNEL_CONFIG := gts6l_eur_open_defconfig
+ifeq ($(TARGET_UNOFFICIAL_BUILD_ID),KSU)
+TARGET_KERNEL_CONFIG += ksu.config
+endif
 
 # Properties
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
