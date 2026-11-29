@@ -190,8 +190,12 @@ static int step_for_volume(float volume) {
     float db = 20.0f * log10f(volume + 1e-5f);
     int step = 15;
 
-    /* The steps change halfway between their volumes. */
-    while (step > 0 && db < 0.5f * (kStepDb[step] + kStepDb[step - 1])) step--;
+    /*
+     * The steps change halfway between their volumes. Step 0 is stock's mute; this effect runs
+     * after the stream volume, so a muted stream is silent already, and the zero volume a track
+     * reports for an instant while its fade-in starts would only mute the start. Stop at step 1.
+     */
+    while (step > 1 && db < 0.5f * (kStepDb[step] + kStepDb[step - 1])) step--;
     return step;
 }
 
