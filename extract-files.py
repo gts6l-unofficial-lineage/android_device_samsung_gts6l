@@ -200,6 +200,13 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/etc/audio_platform_info.xml': blob_fixup()
         .regex_replace(r'( *)</acdb_ids>', r'\1    <!-- Stock calibration devices for the open-source audio HAL -->\n'
                        + acdb_id_block + r'\1</acdb_ids>'),
+    # In the stock calibration the playback stream types 69936, 69937, 69940 and 69941 carry
+    # Samsung's DSP effects (SoundAlive in the stream, Sound Booster for the four speakers in the
+    # device chain), which only the stock HAL can drive. Use the types with plain chains instead:
+    # 69943 for the 16-bit outputs, 69942 for the others.
+    'vendor/etc/audio_io_policy.conf': blob_fixup()
+        .regex_replace(r'(?m)^(\s*app_type) (69936|69937)$', r'\1 69943')
+        .regex_replace(r'(?m)^(\s*app_type) (69940|69941)$', r'\1 69942'),
     'vendor/etc/mixer_paths_tavil.xml': blob_fixup()
         .regex_replace(r'\s*</mixer>', mic_path_block.replace('\\', r'\\')),
 }  # fmt: skip
