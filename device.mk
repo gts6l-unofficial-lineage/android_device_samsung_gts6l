@@ -22,8 +22,7 @@ TARGET_SCREEN_WIDTH := 2560
 
 # Audio
 PRODUCT_PACKAGES += \
-    audio_amplifier.msmnile \
-    libspeakereq.gts6l
+    audio_amplifier.msmnile
 
 # Audio: Samsung's Sound Booster for the speakers, loaded by the LineageOS effect wrapper.
 # SoundBoosterStage attaches it while the speakers play and tells it the stream volume.
