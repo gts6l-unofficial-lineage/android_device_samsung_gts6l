@@ -36,6 +36,7 @@
 #include <string.h>
 
 #include <hardware/audio_effect.h>
+#include <sys/system_properties.h>
 #include <log/log.h>
 #include <system/audio.h>
 
@@ -244,10 +245,42 @@ static inline float run_biquad(const struct biquad* bq, float* z, float x) {
     return y;
 }
 
-/* Keep decaying filter states out of the denormal range. */
+/* Keep decaying filter states out of the denormal range, and recover from NaN or Inf. */
 static inline void flush_state(float* z) {
-    if (fabsf(z[0]) < 1e-20f) z[0] = 0;
-    if (fabsf(z[1]) < 1e-20f) z[1] = 0;
+    if (!isfinite(z[0]) || fabsf(z[0]) < 1e-20f) z[0] = 0;
+    if (!isfinite(z[1]) || fabsf(z[1]) < 1e-20f) z[1] = 0;
+}
+
+/*
+ * Diagnostics: "setprop vendor.audio.speakereq.bypass 1" passes the input through unprocessed
+ * (delayed by one block instead of the full processing latency). The property is looked up again
+ * only when its serial changes.
+ */
+#define BYPASS_PROP "vendor.audio.speakereq.bypass"
+static const prop_info* gBypassInfo;
+static uint32_t gBypassSerial = UINT32_MAX;
+static bool gBypass;
+static uint32_t gBypassPolls;
+
+static void read_bypass(void* cookie, const char* name, const char* value, uint32_t serial) {
+    (void)cookie;
+    (void)name;
+    gBypass = value[0] == '1';
+    gBypassSerial = serial;
+}
+
+static bool bypass(void) {
+    if (gBypassInfo == NULL) {
+        /* Not set yet: look again about once a second (every 48 calls of 1024 frames or so). */
+        if (gBypassPolls++ % 48) return false;
+        gBypassInfo = __system_property_find(BYPASS_PROP);
+        if (gBypassInfo == NULL) return false;
+    }
+    if (__system_property_serial(gBypassInfo) != gBypassSerial) {
+        __system_property_read_callback(gBypassInfo, read_bypass, NULL);
+        ALOGI("bypass %s", gBypass ? "on" : "off");
+    }
+    return gBypass;
 }
 
 /*
@@ -976,6 +1009,7 @@ static int eq_process(effect_handle_t self, audio_buffer_t* in, audio_buffer_t* 
 
             for (uint32_t n = 0; n < count; n++) {
                 float x = src[n * channels + c];
+                if (!isfinite(x)) x = 0;
                 if (accumulate) {
                     dst[n * channels + c] += block_out[n];
                 } else {
@@ -989,7 +1023,13 @@ static int eq_process(effect_handle_t self, audio_buffer_t* in, audio_buffer_t* 
         frames -= count;
         eq->fill += count;
         if (eq->fill == HOP) {
-            run_block(eq);
+            if (bypass()) {
+                for (uint32_t c = 0; c < channels; c++) {
+                    memcpy(eq->ch[c].out, eq->ch[c].in, HOP * sizeof(float));
+                }
+            } else {
+                run_block(eq);
+            }
             eq->fill = 0;
         }
     }
