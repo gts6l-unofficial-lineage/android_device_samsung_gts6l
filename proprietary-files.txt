@@ -161,6 +161,11 @@ vendor/etc/mixer_usb_default.xml
 vendor/etc/sound_trigger_mixer_paths_wcd9340.xml
 vendor/etc/sound_trigger_platform_info.xml
 
+# Audio (Sound Booster: the library does not name libc++ among its dependencies)
+vendor/etc/SoundBoosterParam.txt
+vendor/lib/lib_SoundBooster_ver1000.so;DISABLE_CHECKELF
+vendor/lib64/lib_SoundBooster_ver1000.so;DISABLE_CHECKELF
+
 # Audio (firmware)
 vendor/firmware/cs35l41-dsp1-spk-prot-calib.bin
 vendor/firmware/cs35l41-dsp1-spk-prot.bin

@@ -42,6 +42,7 @@
         <library name="audiosphere" path="libasphere.so"/>
         <library name="shoebox" path="libshoebox.so"/>
         <library name="speaker_eq" path="libspeakereq.gts6l.so"/>
+        <library name="soundbooster_plus" path="libsamsungSoundbooster_plus.so"/>
     </libraries>
     <effects>
         <effectProxy name="bassboost" library="proxy" uuid="14804144-a5ee-4d24-aa88-0002a5d5c51b">
@@ -92,6 +93,8 @@
         <effect name="shoebox" library="shoebox" uuid="1eab784c-1a36-4b2a-b7fc-e34c44cab89e"/>
         <effect name="speaker_eq" library="speaker_eq" uuid="e7e2d6be-dbab-4447-92a3-95fa3210435a"/>
         <effect name="speaker_eq_volume" library="speaker_eq" uuid="4eeba8e6-b606-4bf4-87c6-c193705c0bbd"/>
+        <!-- Samsung's Sound Booster, attached to the output mix by SoundBoosterStage -->
+        <effect name="soundbooster_plus" library="soundbooster_plus" uuid="50de45f0-5d4c-11e5-a837-0800200c9a66"/>
     </effects>
     <!-- speaker_eq_volume tells the speaker tuning how loud the streams play -->
     <postprocess>

@@ -25,6 +25,14 @@ PRODUCT_PACKAGES += \
     audio_amplifier.msmnile \
     libspeakereq.gts6l
 
+# Audio: Samsung's Sound Booster for the speakers, loaded by the LineageOS effect wrapper.
+# SoundBoosterStage attaches it while the speakers play and tells it the stream volume.
+PRODUCT_PACKAGES += \
+    SoundBoosterStage \
+    libsamsungSoundbooster_plus
+
+$(call soong_config_set,samsungAudioVars,soundbooster_dsp_library,//vendor/samsung/gts6l:lib_SoundBooster_ver1000)
+
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml
 
