@@ -643,7 +643,7 @@ static void reset(struct speaker_eq* eq) {
     eq->boost_peak = eq->out_peak = 0;
     eq->low_block = 0;
     eq->input_peak = 0;
-    eq->volume = 1.0f;
+    eq->volume = 0;
 
     eq->limiter_env = 1.0f;
     eq->min_head = eq->min_tail = 0;
@@ -676,12 +676,8 @@ static int configure(struct speaker_eq* eq, const effect_config_t* config) {
     return 0;
 }
 
-/*
- * Compressor on the whole signal as it passes, driven by a smoothed block peak. With `capped`,
- * it does not push the peak of the block beyond full scale.
- */
-static void run_wideband(struct speaker_eq* eq, struct band* b, float* smoothed, float offset,
-                         float full_scale, bool capped) {
+/* Compressor on the whole signal as it passes, driven by a smoothed block peak. */
+static void run_wideband(struct speaker_eq* eq, struct band* b, float* smoothed, float offset) {
     float peak = 0;
 
     for (uint32_t c = 0; c < eq->channels; c++) {
@@ -693,7 +689,6 @@ static void run_wideband(struct speaker_eq* eq, struct band* b, float* smoothed,
 
     float level = fmaxf(to_db(*smoothed * *smoothed) + offset, MIN_LEVEL_DB);
     smooth_band(b, from_db(curve_output(&b->curve, level) - level));
-    if (capped && b->gain * peak > full_scale) b->gain = full_scale / peak;
 
     float end = fminf(b->gain, b->previous);
     float step = (end - b->applied) / HOP;
@@ -710,9 +705,9 @@ static void run_wideband(struct speaker_eq* eq, struct band* b, float* smoothed,
 }
 
 /* The three low bands. Delays the signal by one block, so that the gain is there in time. */
-static void run_low_bands(struct speaker_eq* eq, float offset, float full_scale) {
+static void run_low_bands(struct speaker_eq* eq, float offset) {
     const int cur = eq->low_block, prev = !cur;
-    float power[NUM_LOW] = {0}, peak[NUM_LOW] = {0};
+    float power[NUM_LOW] = {0};
 
     for (uint32_t c = 0; c < eq->channels; c++) {
         struct channel* ch = &eq->ch[c];
@@ -745,7 +740,6 @@ static void run_low_bands(struct speaker_eq* eq, float offset, float full_scale)
             for (int b = 0; b < NUM_LOW; b++) {
                 float v = ch->low[cur][b][n];
                 sum[b] += v * v;
-                peak[b] = fmaxf(peak[b], fabsf(v));
             }
         }
         for (int b = 0; b < NUM_LOW; b++) power[b] = fmaxf(power[b], sum[b] / HOP);
@@ -766,7 +760,6 @@ static void run_low_bands(struct speaker_eq* eq, float offset, float full_scale)
         float above = b < NUM_LOW - 1 ? power[b + 1] : 0;
 
         smooth_band(band, band_target(band, power[b], below, above, offset, 10.0f));
-        if (band->gain * peak[b] > full_scale) band->gain = full_scale / peak[b];
 
         /* The block before goes out now: its gain ends at the lower of the two. */
         float end = fminf(band->gain, band->previous);
@@ -978,8 +971,8 @@ static void run_block(struct speaker_eq* eq) {
     full_scale = fminf(fmaxf(full_scale, 1e-4f), 1.0f);
     float offset = -20.0f * log10f(full_scale);
 
-    run_wideband(eq, &eq->boost, &eq->boost_peak, offset, full_scale, true);
-    run_low_bands(eq, offset, full_scale);
+    run_wideband(eq, &eq->boost, &eq->boost_peak, offset);
+    run_low_bands(eq, offset);
     run_high_bands(eq, offset);
 
     for (uint32_t c = 0; c < channels; c++) {
@@ -993,8 +986,15 @@ static void run_block(struct speaker_eq* eq) {
         flush_state(ch->high_pass_state[1][1]);
     }
 
-    run_wideband(eq, &eq->out, &eq->out_peak, offset, full_scale, false);
-    run_limiter(eq, CEILING * full_scale);
+    run_wideband(eq, &eq->out, &eq->out_peak, offset);
+    /*
+     * The stock effect clips at full scale, which here is the volume, and holds the peaks of
+     * the booster and of the low bands there block by block. Doing that with the limiter and
+     * with per-block gains made them work all the time on a signal that reaches its full scale
+     * (or whose volume is not known, so that its own peak is taken for it): several dB of gain
+     * change every few milliseconds, audible as crackle. Only the real ceiling is enforced.
+     */
+    run_limiter(eq, CEILING);
 }
 
 static int eq_process(effect_handle_t self, audio_buffer_t* in, audio_buffer_t* out) {
