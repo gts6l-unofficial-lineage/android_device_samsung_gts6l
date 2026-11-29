@@ -26,10 +26,8 @@ respective owners (Samsung, Qualcomm / The Linux Foundation, as stated in
 their headers).
 
 Written for this port by lunar-seal, with the assistance of an AI model (see the
-commit trailers): audio/speakereq, the touchscreen input
-configuration, the thermal configuration and the SEPolicy. They are not the
-work of The LineageOS Project. The filter and compressor parameters of
-audio/speakereq are Samsung's, from the stock firmware.
+commit trailers): the touchscreen input configuration, the thermal
+configuration and the SEPolicy. They are not the work of The LineageOS Project.
 
 
 Other terms
