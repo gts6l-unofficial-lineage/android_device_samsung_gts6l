@@ -954,7 +954,17 @@ static void run_block(struct speaker_eq* eq) {
      * signal.
      */
     uint32_t reported = atomic_load_explicit(&gSpeakerVolume, memory_order_relaxed);
-    float target = reported == VOLUME_UNKNOWN ? 1.0f : fminf((float)reported / VOLUME_UNITY, 1.0f);
+    float target;
+    if (reported == VOLUME_UNKNOWN) {
+        /*
+         * No report yet: AudioFlinger only sends the volume when it changes, which can be long
+         * after playback starts. Assuming full volume would apply the top step's boost to a quiet
+         * stream, so estimate the volume from the signal, whose peaks sit near its full scale.
+         */
+        target = fminf(fmaxf(fmaxf(peak, eq->input_peak * eq->peak_decay), 1e-3f), 1.0f);
+    } else {
+        target = fminf((float)reported / VOLUME_UNITY, 1.0f);
+    }
     int step = step_for_volume(target);
     if (step != eq->step) set_step(eq, step);
 
