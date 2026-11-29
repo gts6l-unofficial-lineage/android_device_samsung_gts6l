@@ -32,6 +32,12 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/display/display_id_4630947232161729153.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630947232161729153.xml
 
+# Default to automatic colour mode (as exynos9820-common): colour managed, so wide-gamut
+# and HDR content get their panel calibrations, and other content uses the ENHANCE intent,
+# which selects Samsung's OEM_VIVID calibration instead of the plain sRGB mapping
+PRODUCT_PRODUCT_PROPERTIES += \
+    persist.sys.sf.native_mode=2
+
 # Thermal
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/thermal/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json
