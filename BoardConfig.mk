@@ -23,9 +23,6 @@ include device/samsung/sm8150-common/BoardConfigCommon.mk
 # Display
 TARGET_SCREEN_DENSITY := 360
 
-# Audio: device amplifier hook (speaker routing by display rotation, audio/amplifier)
-AUDIO_FEATURE_ENABLED_EXT_AMPLIFIER := true
-
 # Kernel
 TARGET_KERNEL_CONFIG := gts6l_eur_open_defconfig
 

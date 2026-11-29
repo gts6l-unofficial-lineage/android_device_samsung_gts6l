@@ -21,19 +21,9 @@ TARGET_SCREEN_HEIGHT := 1600
 TARGET_SCREEN_WIDTH := 2560
 
 # Audio
-PRODUCT_PACKAGES += \
-    audio_amplifier.msmnile
-
-# Audio: Samsung's Sound Booster for the speakers, loaded by the LineageOS effect wrapper.
-# SoundBoosterStage attaches it while the speakers play and tells it the stream volume.
-PRODUCT_PACKAGES += \
-    SoundBoosterStage \
-    libsamsungSoundbooster_plus
-
-$(call soong_config_set,samsungAudioVars,soundbooster_dsp_library,//vendor/samsung/gts6l:lib_SoundBooster_ver1000)
-
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml
+    $(LOCAL_PATH)/configs/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
+    $(LOCAL_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml
 
 # Display
 PRODUCT_COPY_FILES += \

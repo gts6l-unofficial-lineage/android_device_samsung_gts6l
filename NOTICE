@@ -20,7 +20,7 @@ Project:
 The settings overlay carries an Android Open Source Project header.
 
 The init script, the S Pen input configuration, the VINTF entries and the audio
-effects configuration are taken from the stock Samsung SM-T865 firmware
+effects and audio policy configuration are taken from the stock Samsung SM-T865 firmware
 (T865XXU6DXE1 vendor, T865XXU6DXJ1 system) and remain the property of their
 respective owners (Samsung, Qualcomm / The Linux Foundation, as stated in
 their headers).
