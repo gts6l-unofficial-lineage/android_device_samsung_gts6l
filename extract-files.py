@@ -21,8 +21,10 @@ from extract_utils.main import (
 namespace_imports = [
     'device/samsung/sm8150-common',
     'hardware/qcom-caf/sm8150',
+    'hardware/qcom-caf/wlan',
     'hardware/samsung',
     'vendor/qcom/opensource/commonsys-intf/display',
+    'vendor/qcom/opensource/dataservices',
     'vendor/qcom/opensource/display',
     'vendor/samsung/sm8150-common',
 ]
@@ -62,6 +64,15 @@ camera_device_impls = (
 )
 
 blob_fixups: blob_fixups_user_type = {
+    # SoC blobs built per model (moved from sm8150-common with their entries).
+    ('vendor/lib/libwvhidl.so', 'vendor/lib/mediadrm/libwvdrmengine.so'): blob_fixup()
+        .add_needed('libcrypto_shim.so'),
+    ('vendor/lib64/hw/gatekeeper.mdfpp.so', 'vendor/lib64/libkeymaster_helper.so', 'vendor/lib64/libskeymaster4device.so'): blob_fixup()
+        .replace_needed('libcrypto.so', 'libcrypto-v33.so'),
+    # The stock service needs the Samsung Gatekeeper implementation (isMdfppGatekeeper() etc.),
+    # not the AOSP android.hardware.gatekeeper@1.0-impl of the same name; it ships as -v30.
+    'vendor/bin/hw/android.hardware.gatekeeper@1.0-service': blob_fixup()
+        .replace_needed('android.hardware.gatekeeper@1.0-impl.so', 'android.hardware.gatekeeper@1.0-impl-v30.so'),
     ('vendor/lib/libhypermotion_core.so', 'vendor/lib/libsensorlistener.so', 'vendor/lib/libvdis_core.so'): blob_fixup()
         .add_needed('libshim_sensorndkbridge.so'),
     'vendor/lib/hw/vendor.samsung.hardware.camera.provider@4.0-impl.so': use_stock_camera_impls(

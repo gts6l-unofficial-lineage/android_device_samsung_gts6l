@@ -191,3 +191,144 @@ vendor/etc/media_codecs_performance.xml
 vendor/etc/media_codecs_vendor.xml
 vendor/etc/media_codecs_vendor_audio.xml
 vendor/etc/media_profiles_V1_0.xml
+
+# RIL (LTE model only: not in the Wi-Fi model's firmware). libsec-ril reads mtu-conf.xml and
+# pdpcnt-conf.xml by path.
+vendor/etc/init/init.vendor.rilchip.rc
+vendor/etc/init/init.vendor.rilcommon.rc
+vendor/etc/mtu-conf.xml
+vendor/etc/pdpcnt-conf.xml
+vendor/etc/plmn_delta.bin
+vendor/etc/plmn_delta_attaio.bin
+vendor/etc/plmn_delta_hktw.bin
+vendor/etc/plmn_delta_usagsm.bin
+vendor/etc/plmn_se13.bin
+vendor/etc/sec_config_oem
+vendor/lib64/libqmiextservices.so
+vendor/lib64/libqmiservices-sem-ext.so
+vendor/lib64/libsec-ril.so
+vendor/lib64/vendor.samsung.hardware.radio.channel@2.0.so
+
+# WiFi (model-specific: RF board data, MAC loader)
+vendor/bin/hw/macloader
+vendor/firmware/wlan/qca_cld/bdwlan.bin
+vendor/firmware/wlan/qca_cld/bdwlan.bin1
+vendor/firmware/wlan/qca_cld/bdwlan.bin2
+
+# SoC blobs Samsung builds per model (the T860 copies differ from the T865 ones)
+
+# (SoC) Audio
+vendor/lib/libacdb-fts.so
+vendor/lib/libacdbloader.so
+vendor/lib/libacdbrtac.so
+vendor/lib/libadiertac.so
+vendor/lib/libaudcal.so
+vendor/lib64/libacdb-fts.so
+vendor/lib64/libacdbloader.so
+vendor/lib64/libacdbrtac.so
+vendor/lib64/libadiertac.so
+vendor/lib64/libaudcal.so
+
+# (SoC) Bluetooth
+vendor/lib/hw/android.hardware.bluetooth@1.0-impl-qti.so
+vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so
+
+# (SoC) DRM (QSEECOM / TEE)
+vendor/bin/qseecomd
+
+# (SoC) DRM (Widevine)
+# The service links against libwvhidl, so it moves with it.
+vendor/bin/hw/android.hardware.drm@1.3-service.widevine
+vendor/etc/init/android.hardware.drm@1.3-service.widevine.rc
+vendor/etc/vintf/manifest/manifest_android.hardware.drm@1.3-service.widevine.xml
+vendor/lib/libwvhidl.so
+vendor/lib/mediadrm/libwvdrmengine.so
+
+# (SoC) Fingerprint
+vendor/lib64/libbauthserver.so
+vendor/lib64/libbauthtzcommon.so
+
+# (SoC) Gatekeeper
+vendor/bin/hw/android.hardware.gatekeeper@1.0-service
+vendor/lib64/hw/gatekeeper.mdfpp.so
+
+# (SoC) GNSS
+vendor/bin/xtra-daemon
+vendor/lib64/libizat_core.so
+vendor/lib64/liblbs_core.so
+vendor/lib64/libloc_api_v02.so
+vendor/lib64/liblocationservice.so
+vendor/lib64/liblocationservice_glue.so
+vendor/lib64/libpdmapper.so
+
+# (SoC) Display (dlopen()ed by the qcom-caf SDM libraries)
+vendor/lib64/libsdedrm.so
+
+# (SoC) Keymaster
+vendor/lib64/libkeymaster_helper.so
+vendor/lib64/libskeymaster4device.so
+
+# (SoC) Protection domain mapper
+vendor/bin/pd-mapper
+
+# (SoC) Remote storage / TFTP
+vendor/bin/rmt_storage
+
+# (SoC) RIL
+vendor/lib64/libconfigdb.so
+vendor/lib64/libdsi_netctrl.so
+vendor/lib64/libnetmgr.so
+vendor/lib64/libqdi.so
+vendor/lib64/libqmi.so
+
+# (SoC) WiFi
+vendor/bin/cnss-daemon
+
+# (SoC) Sensors (configs)
+vendor/etc/sensors/config/ak991x_dri_0.json
+vendor/etc/sensors/config/lsm6dso_0.json
+vendor/etc/sensors/config/lsm6dso_0_8g.json
+vendor/etc/sensors/config/msmnile_ak991x_0.json
+vendor/etc/sensors/config/msmnile_ak991x_1.json
+vendor/etc/sensors/config/msmnile_ak991x_2.json
+vendor/etc/sensors/config/msmnile_ak991x_6.json
+vendor/etc/sensors/config/msmnile_lsm6dso_0.json
+vendor/etc/sensors/config/msmnile_lsm6dso_1.json
+vendor/etc/sensors/config/msmnile_lsm6dso_4.json
+vendor/etc/sensors/config/msmnile_power_0.json
+vendor/etc/sensors/config/msmnile_qrd_lsm6dso_0.json
+vendor/etc/sensors/config/msmnile_veml3328_0.json
+vendor/etc/sensors/config/pah_8011_0_platform.ppg_enable_ex_1.json
+vendor/etc/sensors/config/pah_8011_0_platform.ppg_enable_ex_2.json
+vendor/etc/sensors/config/sns_amd.json
+vendor/etc/sensors/config/sns_amd_sw_disabled.json
+vendor/etc/sensors/config/sns_amd_sw_enabled.json
+vendor/etc/sensors/config/sns_basic_gestures.json
+vendor/etc/sensors/config/sns_bring_to_ear.json
+vendor/etc/sensors/config/sns_ccd.json
+vendor/etc/sensors/config/sns_cm.json
+vendor/etc/sensors/config/sns_dae.json
+vendor/etc/sensors/config/sns_device_orient.json
+vendor/etc/sensors/config/sns_diag_filter.json
+vendor/etc/sensors/config/sns_distance_bound.json
+vendor/etc/sensors/config/sns_dpc.json
+vendor/etc/sensors/config/sns_facing.json
+vendor/etc/sensors/config/sns_fmv.json
+vendor/etc/sensors/config/sns_geomag_rv.json
+vendor/etc/sensors/config/sns_gyro_cal.json
+vendor/etc/sensors/config/sns_hw_revision.json
+vendor/etc/sensors/config/sns_mag_cal.json
+vendor/etc/sensors/config/sns_multishake.json
+vendor/etc/sensors/config/sns_pedometer.json
+vendor/etc/sensors/config/sns_rmd.json
+vendor/etc/sensors/config/sns_rotv.json
+vendor/etc/sensors/config/sns_smd.json
+vendor/etc/sensors/config/sns_tilt.json
+vendor/etc/sensors/config/sns_tilt_sw_disabled.json
+vendor/etc/sensors/config/sns_tilt_sw_enabled.json
+vendor/etc/sensors/config/sns_tilt_to_wake.json
+vendor/etc/sensors/config/sns_wrist_pedo.json
+vendor/etc/sensors/config/veml3328_0.json
+
+# (SoC) Init scripts
+vendor/bin/init.class_main.sh
