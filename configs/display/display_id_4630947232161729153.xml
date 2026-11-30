@@ -298,6 +298,20 @@
             <timeMinSecs>60</timeMinSecs>
         </timing>
         <allowInLowPowerMode>false</allowInLowPowerMode>
+        <minimumHdrPercentOfScreen>0.6</minimumHdrPercentOfScreen>
+        <sdrHdrRatioMap>
+            <point><sdrNits>2</sdrNits><hdrRatio>1</hdrRatio></point>
+            <point><sdrNits>5</sdrNits><hdrRatio>1.2352</hdrRatio></point>
+            <point><sdrNits>10</sdrNits><hdrRatio>1.3136</hdrRatio></point>
+            <point><sdrNits>20</sdrNits><hdrRatio>1.3832</hdrRatio></point>
+            <point><sdrNits>50</sdrNits><hdrRatio>1.4371</hdrRatio></point>
+            <point><sdrNits>100</sdrNits><hdrRatio>1.3918</hdrRatio></point>
+            <point><sdrNits>150</sdrNits><hdrRatio>1.393</hdrRatio></point>
+            <point><sdrNits>200</sdrNits><hdrRatio>1.4137</hdrRatio></point>
+            <point><sdrNits>250</sdrNits><hdrRatio>1.5157</hdrRatio></point>
+            <point><sdrNits>300</sdrNits><hdrRatio>1.4712</hdrRatio></point>
+            <point><sdrNits>360</sdrNits><hdrRatio>1.3887</hdrRatio></point>
+        </sdrHdrRatioMap>
     </highBrightnessMode>
     <autoBrightness enabled="true">
         <luxToBrightnessMapping>
