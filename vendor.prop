@@ -20,11 +20,11 @@ ro.vendor.fingerprint.mask_brightness_path=/sys/class/lcd/panel/actual_mask_brig
 # Audio: pass the display rotation to the audio HAL (as gts7l)
 ro.audio.monitorRotation=true
 
-# Audio: Sound Booster as the stock firmware runs it for media. The library takes stereo and
-# gives each of the four speakers its own channel, placed by the display rotation; the audio
-# HAL wrapper reads the number of channels too. Mode 1 follows the volume in sixteen steps; the
-# table is the volume (dB) of the stock media volume steps; the effect works on the signal as
-# it is in front of the stream volume
+# Audio: Sound Booster as the stock firmware runs it on the speakers. The library takes the stereo
+# mix and gives each of the four speakers its own channel, placed by the display rotation; the
+# audio HAL wrapper runs it behind the mix of each speaker output. Mode 1 follows the volume in
+# sixteen steps; the table is the volume (dB) of the stock media volume steps; the effect works on
+# the signal as it is in front of the stream volume
 ro.vendor.audio.soundbooster.channels=4
 ro.vendor.audio.soundbooster.rotation=true
 ro.vendor.audio.soundbooster.mode=1

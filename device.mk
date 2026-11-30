@@ -20,9 +20,9 @@ PRODUCT_AAPT_PREF_CONFIG := xhdpi
 TARGET_SCREEN_HEIGHT := 1600
 TARGET_SCREEN_WIDTH := 2560
 
-# Audio: Samsung's Sound Booster for the speakers, loaded by the LineageOS effect wrapper.
-# SoundBoosterStage attaches it while the speakers play and tells it the stream volume and the
-# rotation.
+# Audio: Samsung's Sound Booster for the speakers, loaded by the LineageOS effect wrapper and
+# run by the audio HAL wrapper behind the mix. SoundBoosterStage switches it on with the effect
+# while media plays on the speakers and tells it the stream volume and the rotation.
 PRODUCT_PACKAGES += \
     SoundBoosterStage \
     libsamsungSoundbooster_plus
