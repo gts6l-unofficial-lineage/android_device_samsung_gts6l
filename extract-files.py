@@ -88,12 +88,16 @@ blob_fixups: blob_fixups_user_type = {
     # Samsung's composer picks the HDR calibrations by name; the stock file tags them like the
     # plain Display P3 mode (dcip3, sdr, standard). The source-built composer goes by these tags
     # and takes the last match, so Display P3 content got OEM_HDR_NETFLIX and HDR content had no
-    # mode of its own. Tag OEM_HDR as the HDR mode and move the variants for HDR10+, 1000 nit
-    # masters and single apps, which the composer cannot tell apart, out of the way.
+    # mode of its own. Tag OEM_HDR_1000NIT as the HDR mode, which stock's composer uses for
+    # HDR video in general (render intent 0x108). Tag OEM_HDR (PQ above 1000 nits, HLG) and
+    # OEM_HDR10P as HDR modes too; with PictureQuality "enhanced" they are not offered as
+    # colour modes, and the composer picks them by name per HDR content. Netflix and Prime
+    # Video get their own modes on stock, which the composer cannot tell apart: move them out
+    # of the way.
     'vendor/etc/qdcm_calib_data_ss_dsi_panel_ANA38401_AMSA05RB06_WQXGA.xml': blob_fixup()
-        .regex_replace(r'(<Mode [^>]*Name="OEM_HDR" [^>]*DynamicRange=")sdr"', r'\1hdr"')
+        .regex_replace(r'(<Mode [^>]*Name="OEM_HDR(?:|10P|_1000NIT)" [^>]*DynamicRange=")sdr"', r'\1hdr"')
         .regex_replace(
-            r'(<Mode [^>]*Name="OEM_HDR(?:10P|_1000NIT|_AMAZON|_NETFLIX)" [^>]*PictureQuality=")standard"',
+            r'(<Mode [^>]*Name="OEM_HDR(?:|10P|_AMAZON|_NETFLIX)" [^>]*PictureQuality=")standard"',
             r'\1enhanced"',
         ),
 }  # fmt: skip
