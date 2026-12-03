@@ -110,6 +110,12 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(
             r'(<Mode [^>]*Name="OEM_HDR(?:|10P|_AMAZON|_NETFLIX)" [^>]*PictureQuality=")standard"',
             r'\1enhanced"',
+        )
+        # Pingpong dither for the HDR10+ mode: its DSPP IGC (which dithers in the other HDR modes) is
+        # off, so 10-bit content went to the 8-bit panel link undithered and banded in dark scenes.
+        .regex_replace(
+            r'(Name="OEM_HDR10P"(?:(?!</Mode>)[\s\S])*?<Feature FeatureType="20" Disable=")true"',
+            r'\1false"',
         ),
 }  # fmt: skip
 
