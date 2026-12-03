@@ -139,9 +139,9 @@ on post-fs
 # LineageOS additions (not in the stock file)
 on boot
     # UDFPS: brightness the kernel uses for the finger mask (HBM) layer when the
-    # UDFPS pressed layer is shown (verified on device)
+    # UDFPS pressed layer is shown: 355 (500 nits), as on stock
     chown system system /sys/class/lcd/panel/mask_brightness
-    write /sys/class/lcd/panel/mask_brightness 319
+    write /sys/class/lcd/panel/mask_brightness 355
     # Touch FOD: enable FOD reporting and set the sensor rect (centre 800,2386 +- 83, the
     # stock position)
     write /sys/class/sec/tsp/cmd "fod_enable,1,1,0"
