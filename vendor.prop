@@ -22,12 +22,13 @@ ro.audio.monitorRotation=true
 
 # Audio: Sound Booster as the stock firmware runs it on the speakers. The library takes the stereo
 # mix and gives each of the four speakers its own channel, placed by the display rotation; the
-# audio HAL wrapper runs it behind the mix of each speaker output. Mode 1 follows the volume in
-# sixteen steps; the table is the volume (dB) of the stock media volume steps; the effect works on
-# the signal as it is in front of the stream volume
+# audio HAL wrapper runs it behind the mix of each speaker output, with the engine stock uses for
+# that output (light on fast, music on deep buffer, legacy on primary). The music engine follows
+# the volume in sixteen steps; the table is the volume (dB) of the stock media volume steps; the
+# effect works on the signal as it is in front of the stream volume. Setting
+# ro.vendor.audio.soundbooster.mode forces one engine on every output (1: music, as before).
 ro.vendor.audio.soundbooster.channels=4
 ro.vendor.audio.soundbooster.rotation=true
-ro.vendor.audio.soundbooster.mode=1
 ro.vendor.audio.soundbooster.volume_table=-100,-43,-39,-34,-30,-26,-22,-19,-17,-15,-12,-10,-8,-6,-3,0
 ro.vendor.audio.soundbooster.volume_tracking=true
 
