@@ -153,14 +153,15 @@
         {
             "Name": "battery",
             "Type": "BATTERY",
+            "Monitor": true,
             "HotThreshold": [
                 "NAN",
                 "NAN",
                 "NAN",
-                80.0,
+                50.0,
                 "NAN",
                 "NAN",
-                90.0
+                80.0
             ],
             "VrThreshold": "NAN",
             "Multiplier": 0.001
