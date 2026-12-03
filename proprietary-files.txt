@@ -284,6 +284,9 @@ vendor/lib64/libqmi.so
 # (SoC) WiFi
 vendor/bin/cnss-daemon
 
+# (SoC) Sensors
+vendor/bin/factory.ssc
+
 # (SoC) Sensors (configs)
 vendor/etc/sensors/config/ak991x_dri_0.json
 vendor/etc/sensors/config/lsm6dso_0.json
@@ -332,3 +335,6 @@ vendor/etc/sensors/config/veml3328_0.json
 
 # (SoC) Init scripts
 vendor/bin/init.class_main.sh
+
+# (SoC) Configuration read by path (libfloatingfeature)
+vendor/etc/floating_feature.xml
