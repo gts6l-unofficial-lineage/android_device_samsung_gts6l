@@ -22,4 +22,7 @@
         <item>0</item> <!-- COLOR_MODE_NATURAL -->
         <item>2</item> <!-- COLOR_MODE_SATURATED -->
     </integer-array>
+
+    <!-- Whether the SIM card can be inserted and removed without a reboot. -->
+    <bool name="config_hotswapCapable">true</bool>
 </resources>
