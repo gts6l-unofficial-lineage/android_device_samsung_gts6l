@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 lunar-seal
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Colour of the circle lit under the finger while the fingerprint sensor scans. Green, as on
+         stock, instead of LineageOS's white. -->
+    <color name="config_udfpsColor">#ff00ff00</color>
+</resources>
