@@ -34,8 +34,9 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
 # Recovery (stock ro.minui.default_rotation)
 TARGET_RECOVERY_DEFAULT_ROTATION := ROTATION_LEFT
-# The recovery touch rotation is not known from the stock firmware;
-# the touch panel reports portrait 1600x2560 (stm,max_coords) while minui rotates LEFT.
+# Touch: the panel reports unrotated portrait 1600x2560 (stm,max_coords), so the touch
+# rotation follows the display rotation (derived from minui/recovery_ui).
+TARGET_RECOVERY_DEFAULT_TOUCH_ROTATION := ROTATION_LEFT
 
 # SEPolicy
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
