@@ -185,12 +185,15 @@ vendor/firmware/cs48l32-dsp1-ctrl.wmfw
 # Display calibration
 vendor/etc/qdcm_calib_data_ss_dsi_panel_ANA38401_AMSA05RB06_WQXGA.xml
 
-# Media (OMX configs)
+# Media (OMX configs). libOmxVdec/libOmxVenc read system_properties.xml by path (secure
+# decoder ION prefetch sizes, encoder CSC and linear colour format); without it they fall back
+# to built-in defaults.
 vendor/etc/media_codecs.xml
 vendor/etc/media_codecs_performance.xml
 vendor/etc/media_codecs_vendor.xml
 vendor/etc/media_codecs_vendor_audio.xml
 vendor/etc/media_profiles_V1_0.xml
+vendor/etc/system_properties.xml
 
 # RIL (LTE model only: not in the Wi-Fi model's firmware). libsec-ril reads mtu-conf.xml and
 # pdpcnt-conf.xml by path.
